@@ -30,6 +30,76 @@ class SyntacticException extends Exception {
 }
 
 /**
+ * No da arvore sintatica montada pelo parser durante a analise.
+ *
+ * Folhas guardam o terminal, o token lido e a linha em que ele ocorreu. Nos
+ * internos guardam o nao terminal reduzido e os filhos na ordem da producao.
+ * O analisador semantico anota o tipo de cada expressao no proprio no.
+ */
+class TreeNode {
+    private String symbol;
+    private Token token;
+    private int line;
+    private List<TreeNode> children;
+    private String type;
+
+    /**
+     * Cria uma folha para um terminal consumido em um shift.
+     *
+     * @param symbol terminal da gramatica
+     * @param token  token fornecido pelo analisador lexico
+     * @param line   linha do token
+     */
+    public TreeNode(String symbol, Token token, int line) {
+        this.symbol = symbol;
+        this.token = token;
+        this.line = line;
+        this.children = new ArrayList<>();
+    }
+
+    /**
+     * Cria um no interno para o nao terminal de uma reducao.
+     *
+     * @param symbol   nao terminal do lado esquerdo da producao
+     * @param children nos do lado direito, na ordem da producao
+     * @param line     linha do primeiro token do no
+     */
+    public TreeNode(String symbol, List<TreeNode> children, int line) {
+        this.symbol = symbol;
+        this.children = children;
+        this.line = line;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
+
+    public Token getToken() {
+        return token;
+    }
+
+    public int getLine() {
+        return line;
+    }
+
+    public List<TreeNode> getChildren() {
+        return children;
+    }
+
+    public TreeNode getChild(int index) {
+        return children.get(index);
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+}
+
+/**
  * Analisador sintatico LR(1) canonico.
  *
  * Construi o automato de estados e as tabelas ACTION/GOTO a partir da
@@ -39,6 +109,9 @@ class SyntacticException extends Exception {
 public class SyntacticAnalyzer {
     /** Indica se a ultima entrada analisada foi aceita. */
     private boolean accepted;
+
+    /** Arvore sintatica da ultima entrada aceita, usada pelas etapas seguintes. */
+    private TreeNode syntaxTree;
 
     /** Proximo numero global a ser atribuido a um estado novo. */
     private static int nextStateNumber;
@@ -53,6 +126,10 @@ public class SyntacticAnalyzer {
 
     public boolean isAccepted() {
         return accepted;
+    }
+
+    public TreeNode getSyntaxTree() {
+        return syntaxTree;
     }
 
     /**
@@ -302,6 +379,11 @@ public class SyntacticAnalyzer {
      * Em shift, consome o lookahead; em reduce, remove os estados da parte
      * direita da producao e consulta GOTO; em accept, marca a entrada aceita.
      *
+     * Uma pilha de nos acompanha a pilha de estados: cada shift empilha uma
+     * folha com o token e sua linha, e cada reduce junta os nos da parte
+     * direita em um no do nao terminal. Ao aceitar, o no restante e a raiz
+     * da arvore sintatica.
+     *
      * @param lexer analisador lexico que fornece os tokens
      * @throws java.io.IOException se ocorrer um erro de leitura
      * @throws LexicalException    se o lexer detectar um erro
@@ -310,8 +392,10 @@ public class SyntacticAnalyzer {
     public void runSyntacticAnalysis(LexicalAnalyzer lexer)
             throws java.io.IOException, LexicalException, SyntacticException {
         accepted = false;
+        syntaxTree = null;
         List<Integer> stateStack = new ArrayList<>();
         stateStack.add(initialState.number);
+        List<TreeNode> nodeStack = new ArrayList<>();
 
         Token lookahead = lexer.scan();
         int lookaheadLine = LexicalAnalyzer.line;
@@ -332,13 +416,18 @@ public class SyntacticAnalyzer {
 
             if (action.operation.equals("shift")) {
                 stateStack.add(action.value);
+                nodeStack.add(new TreeNode(terminal, lookahead, lookaheadLine));
                 lookahead = lexer.scan();
                 lookaheadLine = LexicalAnalyzer.line;
             } else if (action.operation.equals("reduce")) {
                 Production production = GRAMMAR.getProduction(action.value);
+                List<TreeNode> children = new ArrayList<>();
                 for (int i = 0; i < production.right.size(); i++) {
                     stateStack.remove(stateStack.size() - 1);
+                    children.add(0, nodeStack.remove(nodeStack.size() - 1));
                 }
+                int nodeLine = children.isEmpty() ? lookaheadLine : children.get(0).getLine();
+                nodeStack.add(new TreeNode(production.left, children, nodeLine));
 
                 int previousState = stateStack.get(stateStack.size() - 1);
                 Integer nextState = gotoTable.get(previousState).get(production.left);
@@ -349,6 +438,7 @@ public class SyntacticAnalyzer {
                 stateStack.add(nextState);
             } else {
                 accepted = true;
+                syntaxTree = nodeStack.get(nodeStack.size() - 1);
                 return;
             }
         }

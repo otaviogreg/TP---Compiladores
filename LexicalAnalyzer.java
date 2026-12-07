@@ -94,6 +94,9 @@ class Num extends Token {
 class Word extends Token {
     private String lexeme = "";
 
+    // Tipo do identificador na Tabela de Símbolos. É preenchido pelo analisador semântico (etapa 3) ao processar as declarações
+    private String type;
+
     // Instâncias de palavras e operadores pré-definidos na linguagem
     public static final Word and = new Word("&&", Tag.AND);
     public static final Word or = new Word("||", Tag.OR);
@@ -109,6 +112,14 @@ class Word extends Token {
 
     public String getLexeme() {
         return lexeme;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 
     @Override

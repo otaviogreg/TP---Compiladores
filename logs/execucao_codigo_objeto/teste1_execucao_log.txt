@@ -1,0 +1,5 @@
+$ java teste1
+Entre com a altura do retangulo:3
+Entre com a base do retangulo:4
+Area: 12.0
+Perímetro: 12.0

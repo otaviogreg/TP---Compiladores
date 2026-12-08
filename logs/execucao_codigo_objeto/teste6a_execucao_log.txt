@@ -1,0 +1,5 @@
+$ java teste6a
+Resto da divisao: 1
+5
+6.5
+2.5

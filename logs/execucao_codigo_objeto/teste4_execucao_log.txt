@@ -1,0 +1,7 @@
+$ java teste4
+Pontuacao do candidato: 70
+Disponibilidade do candidato: 1
+Candidato aprovado. Pontuacao do candidato: 30
+Disponibilidade do candidato: 1
+Candidato reprovado. Pontuacao do candidato: 0
+Disponibilidade do candidato: 0

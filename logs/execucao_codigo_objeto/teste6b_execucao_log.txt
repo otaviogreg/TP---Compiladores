@@ -1,0 +1,3 @@
+$ java teste6b
+Total: 7
+3.5

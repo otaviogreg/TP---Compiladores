@@ -1,0 +1,12 @@
+Execução 01:
+Erro semantico na linha 7: 'teste2' e o nome do programa e nao pode ser usado como variavel
+
+Execução 02:
+Erro semantico na linha 9: tipos incompativeis na atribuicao: 'c' e do tipo int e a expressao e do tipo float
+
+Execução 03:
+Erro semantico na linha 11: identificador 'val' nao declarado
+
+Execução 04:
+Compilacao concluida com sucesso.
+Codigo objeto gerado: teste2.class (listagem em teste2.j)

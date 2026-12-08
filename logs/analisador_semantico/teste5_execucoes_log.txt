@@ -1,0 +1,9 @@
+Execução 01:
+Erro semantico na linha 29: identificador 'outro' nao declarado
+
+Execução 02:
+Erro semantico na linha 30: operador '==' exige dois operandos numericos ou dois char (recebeu int e char)
+
+Execução 03:
+Compilacao concluida com sucesso.
+Codigo objeto gerado: teste5.class (listagem em teste5.j)

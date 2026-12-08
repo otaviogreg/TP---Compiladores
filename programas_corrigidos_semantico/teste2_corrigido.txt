@@ -1,0 +1,14 @@
+program teste2
+
+    int a, b;
+    float c, d, _var, val;
+
+begin
+    read (a);
+    b = a * a;
+    c = b + a/2 * (35/b);
+    write (c);
+    val = 34.0;
+    c = val + 2.2 + a;
+    write (val)
+end.

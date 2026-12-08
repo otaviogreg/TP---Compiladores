@@ -1,0 +1,18 @@
+Execução 01:
+Erro semantico na linha 6: identificador 'x' ja declarado
+
+Execução 02:
+Erro semantico na linha 10: tipos incompativeis na atribuicao: 'y' e do tipo int e a expressao e do tipo float
+
+Execução 03:
+Erro semantico na linha 13: tipos incompativeis na atribuicao: 'letra' e do tipo char e a expressao e do tipo int
+
+Execução 04:
+Erro semantico na linha 15: identificador 'totl' nao declarado
+
+Execução 05:
+Erro semantico na linha 16: operador '%' exige operandos int (recebeu float e int)
+
+Execução 06:
+Compilacao concluida com sucesso.
+Codigo objeto gerado: teste6b.class (listagem em teste6b.j)

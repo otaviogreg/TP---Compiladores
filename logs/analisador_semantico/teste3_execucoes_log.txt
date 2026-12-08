@@ -1,0 +1,6 @@
+Execução 01:
+Erro semantico na linha 10: tipos incompativeis na atribuicao: 'aux' e do tipo int e a expressao e do tipo float
+
+Execução 02:
+Compilacao concluida com sucesso.
+Codigo objeto gerado: teste3.class (listagem em teste3.j)
